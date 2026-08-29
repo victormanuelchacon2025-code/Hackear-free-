@@ -12,41 +12,41 @@ const router = new Router({
   mode: 'history',
   base: process.env.BASE_URL,
   routes: [
-		{
-			path: '*',
-			redirect: '/tracker'
+    {
+      path: '*',
+      redirect: '/tracker'
     },
     {
       path: '/',
-      name: 'Landing Page',
+      name: 'Landing',
       component: Landing
     },
-		{
-			path: '/login',
-			name: 'Login',
-			component: Login
-		},
     {
-			path: '/tracker',
-			name: 'Tracker',
-			component: Tracker,
-            meta: {
-                requiresAuth: true
-            }
-		}
-	]
+      path: '/acceso',
+      name: 'Login',
+      component: Login
+    },
+    {
+      path: '/tracker',
+      name: 'Tracker',
+      component: Tracker,
+      meta: {
+        requiresAuth: true
+      }
+    }
+  ]
 })
 
 router.beforeEach((to, from, next) => {
-  const requiresAuth = to.matched.some(x => x.meta.requiresAuth)
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
   const currentUser = firebase.auth().currentUser
 
   if (requiresAuth && !currentUser) {
-      next('/login')
+    next('/acceso')
   } else if (requiresAuth && currentUser) {
-      next()
+    next()
   } else {
-      next()
+    next()
   }
 })
 
