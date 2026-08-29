@@ -29,14 +29,8 @@
                     signInOptions: [
                         firebase.auth.GoogleAuthProvider.PROVIDER_ID,
                         firebase.auth.EmailAuthProvider.PROVIDER_ID
-                    ],
-                    // Terms of service url.
-                    tosUrl: '<your-tos-url>',
-                    // Privacy policy url.
-                    privacyPolicyUrl: '<your-privacy-policy-url>'
-                }
+        
                 fb.ui.start('#firebaseui-auth-container', uiConfig)
             }
-        }
-    }
+        }    }
 </script>
